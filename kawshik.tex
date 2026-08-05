@@ -1,0 +1,418 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=1.8 cm,
+    bottom=1.8 cm,
+    left=2 cm,
+    right=2 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{marvosym}
+\usepackage{pifont}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Kawshik Ahmed Ornob - CV},
+    pdfauthor={Kawshik Ahmed Ornob},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\urlstyle{tt}
+
+% Look for photo.jpg beside this .tex file first, then on D:/.
+\graphicspath{{./}{D:/}}
+
+% ATS parsable:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+\fi
+
+% Icon shortcuts
+\newcommand{\iconLocation}{\Mundus}
+\newcommand{\iconEmail}{\Letter}
+\newcommand{\iconPhone}{\Telefon}
+\newcommand{\iconWeb}{\ding{43}}
+\newcommand{\iconLinkedIn}{\textbf{in}}
+\newcommand{\iconGitHub}{\textbf{GH}}
+
+% ---------- layout settings ----------
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{\small Kawshik Ahmed Ornob \textendash{} Page \thepage{} of \pageref*{LastPage}}
+}{}{}
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{%
+    \needspace{4\baselineskip}\bfseries\large%
+}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{-1pt}{0.3cm}{0.2cm}
+
+\renewcommand\labelitemi{$\circ$}
+
+\newenvironment{highlights}{
+    \begin{itemize}[topsep=0.08cm, parsep=0.08cm, partopsep=0pt, itemsep=0pt, leftmargin=0.4cm+10pt]
+}{\end{itemize}}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0.2cm+0.00001cm}{0.2cm+0.00001cm}
+}{\end{adjustwidth}}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\linespread{1.15}
+}{\par\kern\topsep}
+
+% ---------- headshot photo ----------
+% Put photo.jpg beside this .tex file, or keep it at D:/photo.jpg.
+% The square photo is part of the header layout, so it cannot cover any links.
+\newcommand{\profilePhotoFile}{photo.jpg}
+\newlength{\photoSize}
+\setlength{\photoSize}{3.05cm}
+\newlength{\photoHalfSize}
+\setlength{\photoHalfSize}{0.5\photoSize}
+
+\newcommand{\headerphoto}{%
+  \begin{tikzpicture}
+    \path[use as bounding box] (0,0) rectangle (\photoSize,\photoSize);
+    \clip (0,0) rectangle (\photoSize,\photoSize);
+    \node[inner sep=0pt, anchor=center] at (\photoHalfSize,\photoHalfSize)
+      {\includegraphics[width=\photoSize,height=\photoSize]{\profilePhotoFile}};
+    \draw[primaryColor, line width=0.75pt] (0,0) rectangle (\photoSize,\photoSize);
+  \end{tikzpicture}%
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{}{#2}}}
+
+% ============================================================
+\begin{document}
+
+\newsavebox\ANDbox
+\sbox\ANDbox{\textbar}
+\newcommand{\AND}{\unskip\cleaders\copy\ANDbox\hskip\wd\ANDbox\ignorespaces}
+
+% ==================== HEADER ====================
+\begin{header}
+    \begin{minipage}[c]{\photoSize}
+        \headerphoto
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{\dimexpr\textwidth-\photoSize-0.55cm\relax}
+        \raggedright
+        \textbf{\fontsize{24pt}{24pt}\selectfont Kawshik Ahmed Ornob}
+
+        \vspace{0.08cm}
+        {\small\color{gray}\textit{Last updated in August 2026}}
+
+        \vspace{0.18cm}
+        \footnotesize
+        \mbox{{\color{black}\iconLocation}\hspace*{0.13cm}Dhaka, Bangladesh}%
+        \kern 0.25cm\textbar\kern 0.25cm%
+        \mbox{\hrefWithoutArrow{mailto:kawshik.ornob8@gmail.com}{{\color{black}\iconEmail}\hspace*{0.13cm}kawshik.ornob8@gmail.com}}%
+        \kern 0.25cm\textbar\kern 0.25cm%
+        \mbox{\hrefWithoutArrow{tel:+8801975288108}{{\color{black}\iconPhone}\hspace*{0.13cm}+880\,1975\,288\,108}}%
+
+        \vspace{0.08cm}
+        \mbox{\hrefWithoutArrow{https://kawshik.dev/}{{\color{black}\iconWeb}\hspace*{0.13cm}kawshik.dev}}%
+        \kern 0.25cm\textbar\kern 0.25cm%
+        \mbox{\hrefWithoutArrow{https://www.linkedin.com/in/kawshik-ornob8/}{{\color{black}\iconLinkedIn}\hspace*{0.13cm}linkedin/kawshik-ornob8}}%
+        \kern 0.25cm\textbar\kern 0.25cm%
+        \mbox{\hrefWithoutArrow{https://github.com/kawshik-ornob8}{{\color{black}\iconGitHub}\hspace*{0.13cm}github/kawshik-ornob8}}%
+    \end{minipage}
+\end{header}
+
+\vspace{0.2cm}
+
+% ==================== ABOUT ====================
+
+\section{About Myself}
+
+\begin{onecolentry}
+I am Kawshik Ahmed Ornob, a Computer Science and Engineering graduate from Daffodil International University with a strong interest in \textbf{Cybersecurity, Network Security, and Secure Software Development}. I have hands on experience developing secure web applications, backend systems, and database-driven solutions, along with research experience in artificial intelligence and natural language processing.
+
+\vspace{0.2 cm}
+
+My technical expertise includes Python, Java, PHP, JavaScript, SQL, Linux, MySQL, Flask, Django, and Laravel. I am passionate about ethical hacking, vulnerability assessment, secure coding, and protecting digital systems. I am eager to apply my technical skills, analytical mindset, and continuous learning approach to contribute to cybersecurity and information security teams while growing as a cybersecurity professional.
+\end{onecolentry}
+
+\vspace{0.15cm}
+
+% ==================== EDUCATION ====================
+\section{Education}
+
+\begin{twocolentry}{\textit{June 2021 -- May 2025}}
+    \textbf{Daffodil International University}, Dhaka, Bangladesh\\
+    \textit{B.Sc.\ in Computer Science and Engineering}
+\end{twocolentry}
+\vspace{0.08cm}
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{GPA:} 3.24 / 4.00
+        \item \textbf{Thesis:} \textit{Breaking Language Barriers with LLMs: A Bengali Case Study in Abstractive Summarization} (fine-tuned T5 Transformer on a Bangla text corpus; accepted at IEEE ICCCNT 2025)
+        \item \textbf{Academic Achievement:} Highest Mark in Big Data \& IoT Lab (out of cohort)
+        \item \textbf{Relevant Coursework:} Data Structures \& Algorithms, Database Management Systems, Machine Learning, Computer Networks, Operating Systems, Software Engineering, IoT Systems
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.15cm}
+
+% ==================== SKILLS ====================
+\section{Technical Skills}
+
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{Programming Languages:} Python, Java, C/C++, PHP
+        \item \textbf{Web Development:} HTML, CSS, JavaScript, Django, Flask, Laravel, Tailwind CSS, Jinja2, REST APIs
+        \item \textbf{Database \& Data:} MySQL, SQLite, Firebase, SQL query optimization, Metabase, Excel
+        \item \textbf{Machine Learning \& NLP:} HuggingFace Transformers, T5, BanglaBERT, XLM-RoBERTa, YOLOv10/v11, CNN
+        \item \textbf{IoT \& Embedded:} ESP32, ESP8266, Arduino Uno R3, ThingSpeak, DHT22, MQ-7, LDR sensors
+        \item \textbf{DevOps \& Tools:} Git, GitHub, XAMPP, PHPMailer, Firebase Cloud Messaging, BeautifulSoup, Scrapy
+        \item \textbf{Soft Skills:} Research \& Technical Writing, Cross-functional Teamwork, Problem-Solving, Quick Learning
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.15cm}
+
+% ==================== PROJECTS ====================
+\section{Projects}
+
+\begin{twocolentry}{\textit{2024 -- 2025}}
+    \textbf{Euzaar -- Full-Stack E-Commerce Platform}
+\end{twocolentry}
+\vspace{0.08cm}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Built a production-grade e-commerce platform featuring product listings, advanced search \& filtering, wishlist, cart, multi-step order management, and user authentication with email verification via PHPMailer.
+        \item Integrated Firebase Cloud Messaging for real-time push notifications; implemented a custom PHP MVC framework from scratch without third-party frameworks, improving maintainability and control over business logic.
+        \item \textbf{Stack:} PHP (Custom MVC), MySQL, JavaScript, Firebase, PHPMailer, Git/GitHub
+        \item \textbf{GitHub:} \url{https://kawshik.dev/EUZAAR/}
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.10cm}
+\begin{twocolentry}{\textit{2023 -- 2024}}
+    \textbf{HelloDr -- Virtual Healthcare Platform}
+\end{twocolentry}
+\vspace{0.08cm}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Developed a telemedicine platform connecting patients with certified doctors, supporting video consultations, online appointment booking, secure doctor--patient messaging, and prescription management.
+        \item Implemented real-time video call integration and automated appointment reminder emails using PHPMailer.
+        \item \textbf{Stack:} PHP, MySQL, JavaScript, XAMPP, PHPMailer, integrated WebRTC video system
+        \item \textbf{GitHub:} \url{https://kawshik.dev/HelloDr/}
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.10cm}
+\begin{twocolentry}{\textit{2024 -- 2025}}
+    \textbf{Bangla Text Summarization Web App} \small(\textit{Thesis Project})
+\end{twocolentry}
+\vspace{0.08cm}
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{Thesis:} \textit{Breaking Language Barriers with LLMs: A Bengali Case Study in Abstractive Summarization} -- fine-tuned a T5 Transformer on a curated Bangla corpus to perform abstractive summarization, addressing the critical scarcity of NLP tools for low-resource languages.
+        \item Deployed as a Flask web application allowing users to input lengthy Bangla content and receive concise, context-aware summaries in real time; research accepted at IEEE ICCCNT 2025.
+        \item \textbf{Stack:} Python, Flask, HuggingFace Transformers, T5, Jinja2, HTML/CSS/JavaScript
+        \item \textbf{GitHub:} \url{https://kawshik.dev/bangla_summarizer}
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.10cm}
+\begin{twocolentry}{\textit{2023 -- 2024}}
+    \textbf{ScrapingApp -- Multi-Source Data Scraper}
+\end{twocolentry}
+\vspace{0.08cm}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Built a Flask-based scraping platform that aggregates news articles, image search results, and YouTube video comments from multiple online sources in real time.
+        \item Designed a clean UI for keyword/URL input and structured JSON output; integrated the YouTube Data API for comment retrieval at scale.
+        \item \textbf{Stack:} Python, Flask, BeautifulSoup, requests, YouTube Data API, HTML/CSS/JavaScript
+        \item \textbf{GitHub:} \url{https://kawshik.dev/ScrapingApp/}
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.10cm}
+\begin{twocolentry}{\textit{2022 -- 2023}}
+    \textbf{IoT Environmental Monitoring System}
+\end{twocolentry}
+\vspace{0.08cm}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Engineered a multi-sensor IoT system on ESP32 monitoring soil moisture, water levels, CO concentration, motion, ambient light, temperature, and humidity with live ThingSpeak dashboard visualization.
+        \item Implemented automated buzzer alerts for threshold breaches, enabling real-time environmental safety response.
+        \item \textbf{Stack:} ESP32, ThingSpeak, DHT22, MQ-7, LDR, PIR sensor, Arduino IDE
+        \item \textbf{GitHub:} \url{https://kawshik.dev/IoT-Environmental-Monitoring}
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.10cm}
+\begin{twocolentry}{\textit{2021 -- 2022}}
+    \textbf{IoT Smart Home System}
+\end{twocolentry}
+\vspace{0.08cm}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Designed a comprehensive smart home prototype with password-protected door lock, auto garage control, Wi-Fi-based appliance switching (lights, fans), gas/fire leak detection, and automated water supply management.
+        \item \textbf{Stack:} Arduino Uno R3, ESP8266, Servo motor, 4$\times$4 Keypad, 16$\times$2 LCD, buzzer, relay modules
+        \item \textbf{GitHub:} \url{https://kawshik.dev/IoT-Smart-Home}
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.1cm}
+\begin{onecolentry}
+\small\textit{Additional projects available at \href{https://github.com/kawshik-ornob8}{github.com/kawshik-ornob8} and \href{https://kawshik.dev/}{kawshik.dev}}
+\end{onecolentry}
+
+\vspace{0.15cm}
+
+% ==================== PUBLICATIONS ====================
+\section{Publications}
+\noindent
+\textbf{[1] Low-Resource Language Summarization: A Study of Bangla Using T5 architecture.}\\
+\vspace{0.15cm}
+Pronoy Kumar Mondal, Md. Masud Rana, Bibakananda Roy Shuvo, \textbf{Kawshik Ahmed Ornob}, Abdus Sattar, Md. Sadekur Rahman.\\
+\vspace{0.15cm}
+4th International Conference on Electrical, Computer and Communication Engineering, Chattogram, Bangladesh.\\
+\textbf{DOI:} \href{https://doi.org/10.1109/ECCE64574.2025.11013501}{\texttt{10.1109/ECCE64574.2025.11013501}}\\[6pt]
+
+\textbf{[2] DVMNet: Detection of sugarcane leaf disease using ensemble of convolutional neural network classifiers.}\\
+\vspace{0.15cm}
+G. Rabbany, Md. Siam, \textbf{K.\,A. Ornob}, F. Haque, Md. H. Rahman, M.H. Siam.\\
+\vspace{0.15cm}
+Proceedings of CODE-AI 2024, Bangalore, India, 3rd--4th July 2024 (Volume 1).\\
+\textbf{DOI:} \href{https://doi.org/10.1201/9781003587392-51}{\texttt{10.1201/9781003587392-51}}\\[6pt]
+
+\textbf{[3] Advancing Clinical Diagnostics: Comparative Analysis of YOLOv10 and YOLOv11 for Brain Tumor Detection in MRI.}\\
+\vspace{0.15cm}
+\textbf{Kawshik Ahmed Ornob}, Pronoy Kumar Mondal, Md. Sadekur Rahman.\\
+\vspace{0.15cm}
+16th International IEEE Conference on Computing Communication and Networking Technologies (ICCCNT 2025). \textit{(Accepted for Publication)}\\[6pt]
+
+\textbf{[4] Bangla SMS Spam Classification Using LLMs: Evaluating the Performance of BanglaBERT and XLM-RoBERTa.}\\
+\vspace{0.15cm}
+Pronoy Kumar Mondal, Anik Pramanik, \textbf{Kawshik Ahmed Ornob}, Md. Sadekur Rahman.\\
+\vspace{0.15cm}
+16th International IEEE Conference on Computing Communication and Networking Technologies (ICCCNT 2025). \textit{(Accepted for Publication)}\\[6pt]
+
+\textbf{[5] Breaking Language Barriers with Large Language Models: A Bengali Case Study in Abstractive Summarization.}\\
+\vspace{0.15cm}
+\textbf{Kawshik Ahmed Ornob}, Bibakananda Roy Shuvo, Pronoy Kumar Mondal, Md. Anisur Rahman, Md. Sadekur Rahman, Abdus Sattar.\\
+\vspace{0.15cm}
+16th International IEEE Conference on Computing Communication and Networking Technologies (ICCCNT 2025). \textit{(Accepted for Publication)}\\[6pt]
+
+\noindent\textbf{Note:} Full publication list and citation metrics available on my \href{https://scholar.google.com/citations?user=qiquvv0AAAAJ&hl=en&oi=ao}{\texttt{Google Scholar profile}}.
+
+\vspace{0.15cm}
+
+% ==================== CERTIFICATIONS ====================
+\section{Certifications \& Training}
+
+\begin{twocolentry}{\textit{May 2026}}
+    \textbf{Arena Web Certified Professional (AWCP) -- Cyber Security \& Ethical Hacking}\\
+    \textit{Arena Web Security (AWS)}\\
+    Completed a 4-month professional training program covering Ethical Hacking, Penetration Testing, Web Application Security, Network Security, Vulnerability Assessment, and Cybersecurity Fundamentals.
+\end{twocolentry}
+
+\vspace{0.15cm}
+
+\begin{twocolentry}{\textit{May 2024 -- Feb 2025}}
+    \textbf{Python with Machine Learning} (80 Hours)\\
+    \textit{EDGE Project, Bangladesh Computer Council (BCC), ICT Division} -- Jagannath University
+\end{twocolentry}
+
+\vspace{0.08cm}
+
+\begin{twocolentry}{\textit{20 May 2025}}
+    \textbf{Cyber Hygiene Training}\\
+    \textit{The Asia Foundation \& SAJIDA Foundation}
+\end{twocolentry}
+
+% ==================== ACHIEVEMENTS ====================
+\section{Achievements \& Competitions}
+
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{Highest Academic Mark} -- Big Data \& IoT Lab, Daffodil International University (top of cohort)
+        \item \textbf{Contest Organizer} -- Crack Dataset Competition (CD-2024), Daffodil International University
+        \item \textbf{Contest Organizer} -- National Data Analytics Competition (NDAC-2025)
+        \item \textbf{Participant} -- DIU Take Off Programming Contest
+        \item \textbf{Participant} -- DIU Unlock the Algorithm Programming Contest
+        \item \textbf{Participant} -- DIU Intra-University Programming Contest
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.15cm}
+
+% ==================== LANGUAGES ====================
+\section{Languages}
+
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{Bangla:} Native Proficiency
+        \item \textbf{English:} Professional Proficiency (Reading, Writing, Speaking)
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.15cm}
+
+% ==================== REFERENCES ====================
+\section{References}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \textbf{Dr.\ Abdus Sattar}\\
+    Associate Professor \& Director, M.Sc.\ in CSE\\
+    Dept.\ of Computer Science \& Engineering\\
+    Daffodil International University\\
+    \href{mailto:abdus.cse@diu.edu.bd}{abdus.cse@diu.edu.bd} \textbar{} +880\,1818\,392\,800
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \textbf{Md.\ Sadekur Rahman}\\
+    Assistant Professor\\
+    Dept.\ of Computer Science \& Engineering\\
+    Daffodil International University\\
+    \href{mailto:sadekur.cse@daffodilvarsity.edu.bd}{sadekur.cse@daffodilvarsity.edu.bd} \textbar{} +880\,1676\,379\,698
+\end{minipage}
+
+\end{document}
